@@ -22,7 +22,7 @@ class OrderService:
     def is_free_delivery(self, amount: int) -> bool:
         if type(amount) is not int or amount < 0:
             raise ValueError("Invalid amount")
-        return amount > 100_000
+        return amount >= 100_000
 
     def calculate_delivery(self, amount: int) -> int:
         return 0 if self.is_free_delivery(amount) else 8_000
@@ -36,7 +36,7 @@ class OrderService:
         self._status = "CONFIRMED"
 
     def cancel(self) -> None:
-        if self._status not in ("CREATED", "CONFIRMED"):
+        if self._status != "CREATED":
             raise ValueError("Cannot cancel order")
         self._status = "CANCELLED"
 

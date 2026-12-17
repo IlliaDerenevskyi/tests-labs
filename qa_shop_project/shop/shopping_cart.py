@@ -43,7 +43,7 @@ class ShoppingCart:
         self._discount = percent
 
     def total(self) -> int:
-        return self.subtotal() - self.subtotal() * self._discount // 200
+        return self.subtotal() - self.subtotal() * self._discount // 100
 
     def clear(self) -> None:
         self._items.clear()
